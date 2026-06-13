@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macrova - Legal Documents</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+  }
+  .logo {
+    font-size: 48px;
+    font-weight: 800;
+    color: #2ECC71;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .subtitle {
+    color: #8E8E93;
+    font-size: 16px;
+    margin-bottom: 48px;
+  }
+  .lang-switcher {
+    display: inline-flex;
+    background: #1C1C1E;
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 32px;
+  }
+  .lang-btn {
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: transparent;
+    color: #8E8E93;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: #2ECC71;
+    color: #fff;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .link-card {
+    display: block;
+    padding: 20px 24px;
+    background: #1C1C1E;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .link-card:hover {
+    background: #2C2C2E;
+    transform: translateY(-1px);
+  }
+  .link-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .link-desc {
+    color: #8E8E93;
+    font-size: 14px;
+  }
+  .arrow {
+    float: right;
+    color: #8E8E93;
+    font-size: 20px;
+  }
+  .footer {
+    margin-top: 48px;
+    color: #6E6E73;
+    font-size: 13px;
+  }
+  .footer a {
+    color: #2ECC71;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">Macrova</div>
+    <div class="subtitle" id="subtitle">Yasal Belgeler</div>
+
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+    </div>
+
+    <div class="links">
+      <a href="privacy.html" class="link-card">
+        <span class="arrow">→</span>
+        <div class="link-title" id="privacy-title">Gizlilik Politikası</div>
+        <div class="link-desc" id="privacy-desc">Verilerinizi nasıl koruduğumuz</div>
+      </a>
+      <a href="terms.html" class="link-card">
+        <span class="arrow">→</span>
+        <div class="link-title" id="terms-title">Kullanım Koşulları</div>
+        <div class="link-desc" id="terms-desc">Hizmet şartları ve sorumluluklar</div>
+      </a>
+    </div>
+
+    <div class="footer" id="footer">
+      Sorularınız için: <a href="mailto:macrovadestek@gmail.com">macrovadestek@gmail.com</a>
+    </div>
+  </div>
+
+<script>
+  const translations = {
+    tr: {
+      subtitle: 'Yasal Belgeler',
+      privacyTitle: 'Gizlilik Politikası',
+      privacyDesc: 'Verilerinizi nasıl koruduğumuz',
+      termsTitle: 'Kullanım Koşulları',
+      termsDesc: 'Hizmet şartları ve sorumluluklar',
+      footer: 'Sorularınız için: <a href="mailto:macrovadestek@gmail.com">macrovadestek@gmail.com</a>'
+    },
+    en: {
+      subtitle: 'Legal Documents',
+      privacyTitle: 'Privacy Policy',
+      privacyDesc: 'How we protect your data',
+      termsTitle: 'Terms of Service',
+      termsDesc: 'Service terms and responsibilities',
+      footer: 'Questions: <a href="mailto:macrovadestek@gmail.com">macrovadestek@gmail.com</a>'
+    }
+  };
+
+  function setLang(lang) {
+    const t = translations[lang];
+    document.getElementById('subtitle').textContent = t.subtitle;
+    document.getElementById('privacy-title').textContent = t.privacyTitle;
+    document.getElementById('privacy-desc').textContent = t.privacyDesc;
+    document.getElementById('terms-title').textContent = t.termsTitle;
+    document.getElementById('terms-desc').textContent = t.termsDesc;
+    document.getElementById('footer').innerHTML = t.footer;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event && event.target.classList.add('active');
+    localStorage.setItem('macrova-lang', lang);
+  }
+
+  // Sayfa yüklenince son seçilen dili getir
+  const savedLang = localStorage.getItem('macrova-lang') || 'tr';
+  if (savedLang === 'en') {
+    document.querySelectorAll('.lang-btn')[0].classList.remove('active');
+    document.querySelectorAll('.lang-btn')[1].classList.add('active');
+    // Manuel olarak çevirileri uygula (event olmadan)
+    const t = translations.en;
+    document.getElementById('subtitle').textContent = t.subtitle;
+    document.getElementById('privacy-title').textContent = t.privacyTitle;
+    document.getElementById('privacy-desc').textContent = t.privacyDesc;
+    document.getElementById('terms-title').textContent = t.termsTitle;
+    document.getElementById('terms-desc').textContent = t.termsDesc;
+    document.getElementById('footer').innerHTML = t.footer;
+    document.documentElement.lang = 'en';
+  }
+</script>
+</body>
+</html>
